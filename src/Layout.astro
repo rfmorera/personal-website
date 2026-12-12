@@ -43,6 +43,9 @@ input.oninput=async()=>{
   }catch{hits.textContent='Search requires a production build.'}
 }
 </script>
+{import.meta.env.PROD && (
+  <script is:inline type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "dfaa3ca72a8c4b63ac24303efc5916f1"}'></script>
+)}
 </body></html>
 <style is:global>
 @import "tailwindcss";
