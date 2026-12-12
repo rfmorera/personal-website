@@ -1,0 +1,72 @@
+---
+const {frontmatter, title=frontmatter?.title}=Astro.props
+const name="Rafael Fernández Morera"
+const nav=["Writing","Work","Lab","Library","About"]
+---
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>{title ? title+" · "+name : name+" · AI Engineering"}</title>
+<meta name="description" content={title || "Engineering notes on language models, search and competitive programming from Montevideo."}/>
+<link rel="alternate" type="application/rss+xml" href="/rss.xml"/>
+</head>
+<body class="mx-auto max-w-[1160px] px-5 sm:px-12">
+<header class="flex flex-wrap items-center justify-between gap-5 py-7">
+<a class="logo" href="/" aria-label="Rafael Fernández Morera home">rfm<span>.</span></a>
+<nav class="flex gap-4 sm:gap-8">{nav.map(n=><a href={'/'+n.toLowerCase()+'/'} aria-current={Astro.url.pathname.startsWith('/'+n.toLowerCase()+'/')?'page':undefined}>{n}</a>)}</nav>
+<button aria-label="Search" onclick="document.querySelector('dialog').showModal()"><svg width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="7"/><path d="M15 15L21 21"/></svg></button>
+</header>
+<dialog><form method="dialog"><button class="float-right" aria-label="Close">✕</button></form><label>Search the site<input type="search" placeholder="Try “search” or “orders”" autofocus/></label><div id="hits" aria-live="polite"></div></dialog>
+<main data-pagefind-body>
+{frontmatter ? <article><a href="/writing/">← Writing</a><h1>{title}</h1><small>{frontmatter.topic} / {frontmatter.date}</small><slot/></article> : <slot/>}
+</main>
+<footer class="flex flex-wrap gap-5 py-8">{["Research","Teaching","Knowledge","Now"].map(n=><a href={'/'+n.toLowerCase()+'/'}>{n}</a>)}<a class="sm:ml-auto" href="https://github.com/rfmorera">GitHub ↗</a><a href="https://www.linkedin.com/in/rfmorera/">LinkedIn ↗</a><a href="/rss.xml">RSS</a></footer>
+<script is:inline>
+const input=document.querySelector('dialog input'), hits=document.querySelector('#hits')
+let seq=0
+input.oninput=async()=>{
+  const id=++seq,q=input.value.trim()
+  hits.replaceChildren()
+  if(!q)return
+  try{
+    const engine=await import('/pagefind/pagefind.js')
+    const result=await engine.search(q)
+    const rows=await Promise.all(result.results.slice(0,6).map(r=>r.data()))
+    if(id!==seq)return
+    if(!rows.length)hits.textContent='No matches'
+    for(const row of rows){
+      const a=document.createElement('a')
+      a.href=row.url
+      a.textContent=row.meta.title
+      hits.append(a)
+    }
+  }catch{hits.textContent='Search requires a production build.'}
+}
+</script>
+</body></html>
+<style is:global>
+@import "tailwindcss";
+:root{background:#f9f9f5;color:#152823;font:17px/1.6 Arial,sans-serif;--green:#007350;--line:#cdd6cf}
+header, .row{border-bottom:1px solid var(--line)}
+footer{border-top:1px solid var(--line);font-size:.85rem}
+nav{font-size:.9rem}
+.logo{font:bold 34px Georgia;letter-spacing:-2px}
+a:hover, button:hover,[aria-current],span,article a{color:var(--green)}
+button{cursor:pointer}
+main{min-height:70vh;padding:4.5rem 0}
+article{max-width:720px;margin:auto}
+h1,h2,h3{font-family:Georgia,serif;letter-spacing:-.045em;line-height:1.06}
+h1{font-size:clamp(42px,5.3vw,74px);margin:24px 0}
+h2{font-size:2.1rem;margin:2rem 0 1rem}
+h3{font-size:1.6rem}
+p{margin:1.2rem 0;color:#44554e;font-size:1.09rem}
+article p{line-height:1.8}
+small{font:12px/1.6 monospace;letter-spacing:.09em;text-transform:uppercase;color:var(--green)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:24px 0}
+.row:hover h3{color:var(--green)}
+.row:last-child{border:0}
+dialog{margin:12vh auto;padding:26px;width:min(92%,580px);background:#f9f9f5;color:inherit}
+dialog::backdrop{background:#12251ece}
+input,#hits a{display:block;width:100%;margin:14px 0;padding:10px;border-bottom:1px solid var(--line);accent-color:var(--green)}
+@media(max-width:650px){nav{order:3;width:100%;justify-content:space-between;font-size:14px}main{padding:2.5rem 0}h3{font-size:1.35rem}}
+</style>
