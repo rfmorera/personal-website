@@ -1,41 +1,15 @@
 ---
-import type { MarkdownInstance } from 'astro'
 import Layout from '../Layout.astro'
 import lessons from '../data/icpc-course.json'
 
-interface WritingFrontmatter {
-  title: string
-  date: string
-  tags?: string[]
-}
-
 const courseRepository = 'https://github.com/rfmorera/competitive-programming-course'
 const courseDownload = 'https://raw.githubusercontent.com/rfmorera/competitive-programming-course/main'
-const writing = import.meta.glob<MarkdownInstance<WritingFrontmatter>>('./writing/*.md', { eager: true })
-const articles = Object.values(writing)
-  .filter(({ url, frontmatter }) =>
-    url && frontmatter.tags?.some(tag => tag.trim().toLowerCase() === 'icpc')
-  )
-  .sort((a, b) => b.frontmatter.date.localeCompare(a.frontmatter.date))
 ---
 
-<Layout title="ICPC" description="Articles and course materials for competitive programming practice.">
+<Layout title="ICPC" description="ICPC coaching results and course materials for competitive programming practice.">
   <article>
     <h1>ICPC</h1>
-    <p>I coach ICPC teams at Universidad ORT Uruguay. I share training notes and course materials here.</p>
-
-    <section aria-labelledby="icpc-articles">
-      <h2 id="icpc-articles">Articles</h2>
-      {articles.length > 0 ? articles.map(({ url, frontmatter }) => (
-        <a class="row" href={url}>
-          <div>
-            <small><time datetime={frontmatter.date}>{frontmatter.date}</time></small>
-            <h3 class="mt-2">{frontmatter.title}</h3>
-          </div>
-          <span aria-hidden="true">↗</span>
-        </a>
-      )) : <p>No ICPC articles have been published yet.</p>}
-    </section>
+    <p>I coach ICPC teams at Universidad ORT Uruguay. Here are the team results and course materials.</p>
 
     <section aria-labelledby="ort-icpc-results">
       <h2 id="ort-icpc-results">ORT ICPC results</h2>
