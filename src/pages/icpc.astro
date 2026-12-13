@@ -1,0 +1,44 @@
+---
+import type { MarkdownInstance } from 'astro'
+import Layout from '../Layout.astro'
+
+interface WritingFrontmatter {
+  title: string
+  date: string
+  tags?: string[]
+}
+
+const courseRepository = 'https://github.com/rfmorera/competitive-programming-course'
+const writing = import.meta.glob<MarkdownInstance<WritingFrontmatter>>('./writing/*.md', { eager: true })
+const articles = Object.values(writing)
+  .filter(({ url, frontmatter }) =>
+    url && frontmatter.tags?.some(tag => tag.trim().toLowerCase() === 'icpc')
+  )
+  .sort((a, b) => b.frontmatter.date.localeCompare(a.frontmatter.date))
+---
+
+<Layout title="ICPC" description="Articles and course materials for competitive programming practice.">
+  <article>
+    <h1>ICPC</h1>
+    <p>I coach ICPC teams at Universidad ORT Uruguay. I share training notes and course materials here.</p>
+
+    <section aria-labelledby="icpc-articles">
+      <h2 id="icpc-articles">Articles</h2>
+      {articles.length > 0 ? articles.map(({ url, frontmatter }) => (
+        <a class="row" href={url}>
+          <div>
+            <small><time datetime={frontmatter.date}>{frontmatter.date}</time></small>
+            <h3 class="mt-2">{frontmatter.title}</h3>
+          </div>
+          <span aria-hidden="true">↗</span>
+        </a>
+      )) : <p>No ICPC articles have been published yet.</p>}
+    </section>
+
+    <section aria-labelledby="course-index">
+      <h2 id="course-index">Course index</h2>
+      <p>Slides and exercises will be listed here as the course materials are added.</p>
+      <a href={courseRepository}>Browse the course repository on GitHub ↗</a>
+    </section>
+  </article>
+</Layout>
