@@ -4,39 +4,187 @@ import lessons from '../data/icpc-course.json'
 
 const courseRepository = 'https://github.com/rfmorera/competitive-programming-course'
 const courseDownload = 'https://raw.githubusercontent.com/rfmorera/competitive-programming-course/main'
+
+const ortNews2025 = 'https://www.ort.edu.uy/en/news/ort-students-rank-among-the-best-in-latin-america-in-programming'
+const ortNews2024 = 'https://fi.ort.edu.uy/novedades/estudiantes-de-ort-representaran-a-uruguay-en-la-competencia-de-programacion-en-brasil'
+const coachingSeasons = [
+  {
+    season: '2026–27',
+    regional: {
+      year: 2026,
+      teams: [
+        { name: 'ORT 1 · 50ceanos', rank: '27th of 528', solved: 9, badge: 'National Champion' },
+        { name: 'ORT 2 · algo con carácter', rank: '119th of 528', solved: 5 },
+      ],
+    },
+    pda: {
+      year: 2027,
+      location: 'Monterrey, Mexico · July 13–17, 2027',
+      team: 'ORT 1 · 50ceanos',
+      result: 'Qualified to represent Uruguay',
+      href: 'https://scorelatam.naquadah.com.br/latam-2026/classificados.html',
+    },
+  },
+  {
+    season: '2025–26',
+    regional: {
+      year: 2025,
+      teams: [
+        { name: 'ORT 1 · Dividimos y no Conquistamos', rank: '40th of 558', solved: 6, badge: 'National Champion' },
+        { name: 'ORT 2 · Ante la duda… XOR', rank: '325th of 558', solved: 2 },
+      ],
+      news: { href: ortNews2025, label: 'ORT Regional coverage' },
+    },
+    pda: {
+      year: 2026,
+      location: 'Santiago, Chile',
+      team: 'Dividimos y no Conquistamos',
+      result: '31st of 41',
+      solved: 4,
+      href: 'https://scorelatam.naquadah.com.br/pda26/',
+      news: { href: ortNews2025, label: 'ORT qualification coverage' },
+    },
+  },
+  {
+    season: '2024–25',
+    regional: {
+      year: 2024,
+      teams: [
+        { name: 'ORT · Dividimos y No Conquistamos', rank: '100th of 490', solved: 4, badge: 'National Champion' },
+        { name: 'ORT · Runteam error', rank: '215th of 490', solved: 3 },
+      ],
+      news: { href: ortNews2024, label: 'ORT Regional coverage (Spanish)' },
+    },
+    pda: {
+      year: 2025,
+      location: 'Salvador, Brazil',
+      team: 'Dividimos y No Conquistamos',
+      result: '36th of 40',
+      solved: 2,
+      href: 'https://scorelatam.naquadah.com.br/pda25/',
+      news: { href: ortNews2024, label: 'ORT qualification coverage (Spanish)' },
+    },
+  },
+  {
+    season: '2023–24',
+    note: 'ORT program baseline',
+    regional: {
+      year: 2023,
+      teams: [
+        { name: 'ORT 2 · Ifnovators', rank: '203rd of 404', solved: 2, badge: 'Top ORT Team' },
+        { name: 'ORT 1 · El recreo del discord', rank: '242nd of 404', solved: 1 },
+      ],
+      news: { href: 'https://fi.ort.edu.uy/141821/33', label: 'ORT Regional coverage (Spanish)' },
+    },
+  },
+]
+
+const studentSeasons = [
+  { season: '2016–17', rank: '16th of 401', solved: 7, badge: 'Caribbean Bronze' },
+  { season: '2015–16', rank: '75th of 416', solved: 4 },
+  { season: '2014–15', rank: '38th of 404', solved: 6 },
+]
 ---
 
-<Layout title="ICPC" description="ICPC coaching results and course materials for competitive programming practice.">
-  <article>
+<Layout title="ICPC" description="My ICPC results as a coach and student competitor, plus competitive programming course materials.">
+  <article class="icpc-page">
     <h1>ICPC</h1>
-    <p>I coach ICPC teams at Universidad ORT Uruguay. Here are the team results and course materials.</p>
+    <p>The International Collegiate Programming Contest (ICPC) is a global competition where university teams solve algorithmic problems under time pressure. Competing in ICPC gave me a strong foundation and a lasting interest in mathematics, algorithms, data structures, and optimization.</p>
 
     <section aria-labelledby="ort-icpc-results">
-      <h2 id="ort-icpc-results">ORT ICPC results</h2>
-      <ul>
-        <li class="row">
-          <div>
-            <small>Regional 2025</small>
-            <h3 class="mt-2">
-              <a href="https://www.ort.edu.uy/en/news/ort-students-rank-among-the-best-in-latin-america-in-programming">
-                ORT Students Rank Among the Best in Latin America in Programming
-              </a>
-            </h3>
-            <p class="mb-0">The team placed 40th out of 558 and qualified for the 2026 ICPC Latin America Championship.</p>
-          </div>
-        </li>
-        <li class="row">
-          <div>
-            <small>Regional 2024</small>
-            <h3 class="mt-2">
-              <a href="https://fi.ort.edu.uy/novedades/estudiantes-de-ort-representaran-a-uruguay-en-la-competencia-de-programacion-en-brasil">
-                ORT Students to Represent Uruguay at the Programming Championship in Brazil (Spanish)
-              </a>
-            </h3>
-            <p class="mb-0">The team placed 100th out of 524 and qualified for the 2025 ICPC Latin America Championship.</p>
-          </div>
-        </li>
-      </ul>
+      <h2 id="ort-icpc-results">Competition timeline</h2>
+      <p class="timeline-note">Regional ranks are overall across Latin America. Programadores de América (PdA) ranks are within the championship.</p>
+
+      <section class="timeline-phase" aria-labelledby="coach">
+        <h3 id="coach">Coach</h3>
+        <div class="phase-meta">
+          <small>Universidad ORT Uruguay</small>
+          <p>Joined ORT in February 2023</p>
+        </div>
+        <ol class="timeline">
+          {coachingSeasons.map(({ season, note, pda, regional }) => (
+            <li class="season">
+              <h4>{season}</h4>
+              {note && <span class="season-note">{note}</span>}
+              <ol class="stages">
+                {pda && (
+                  <li class="milestone">
+                    <div class="stage pda">
+                      <h5>Programadores de América {pda.year}</h5>
+                      <p class="stage-meta">{pda.location}</p>
+                      <div class="result">
+                        <strong>{pda.team}</strong>
+                        <div class="score">
+                          <strong>{pda.result}</strong>
+                          {pda.solved && <span>{pda.solved} solved</span>}
+                        </div>
+                      </div>
+                      <div class="stage-links">
+                        <a href={pda.href}>{pda.solved ? 'PdA standings' : 'Official qualification list'}</a>
+                        {pda.news && <a href={pda.news.href}>{pda.news.label}</a>}
+                      </div>
+                    </div>
+                  </li>
+                )}
+                <li class="milestone">
+                  <div class="stage">
+                    <h5>Latin America Regional {regional.year}</h5>
+                    <ul class="team-results">
+                      {regional.teams.map(({ name, rank, solved, badge }) => (
+                        <li class="result">
+                          <div>
+                            <strong>{name}</strong>
+                            {badge && <span class:list={['badge', badge === 'National Champion' && 'champion']}>{badge}</span>}
+                          </div>
+                          <div class="score">
+                            <strong>{rank}</strong>
+                            <span>{solved} solved</span>
+                          </div>
+                        </li>
+                      ))}
+                    </ul>
+                    <div class="stage-links">
+                      <a href={`https://scorelatam.naquadah.com.br/latam-${regional.year}/`}>Regional standings</a>
+                      {regional.news && <a href={regional.news.href}>{regional.news.label}</a>}
+                    </div>
+                  </div>
+                </li>
+              </ol>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section class="timeline-phase student" aria-labelledby="student">
+        <h3 id="student">Student competitor</h3>
+        <div class="phase-meta">
+          <small>Universidad Central Marta Abreu de Las Villas</small>
+          <p>Latin America Regional</p>
+        </div>
+        <ol class="timeline student-timeline">
+          {studentSeasons.map(({ season, rank, solved, badge }) => (
+            <li class="milestone">
+              <div class="student-result">
+                <h4>{season}</h4>
+                <div class="result">
+                  <div>
+                    <strong>KFP</strong>
+                    {badge && (
+                      <a class="badge bronze" href="https://www.icpccaribe.org/icpc-caribe/podios-de-los-concursos-regionales-caribe%C3%B1os-del-icpc">
+                        {badge}
+                      </a>
+                    )}
+                  </div>
+                  <div class="score">
+                    <strong>{rank}</strong>
+                    <span>{solved} solved</span>
+                  </div>
+                </div>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
     </section>
 
     <section aria-labelledby="course-index">
@@ -88,3 +236,65 @@ const courseDownload = 'https://raw.githubusercontent.com/rfmorera/competitive-p
     </section>
   </article>
 </Layout>
+
+<style>
+  .icpc-page { max-width: 860px; }
+  .icpc-page > p { max-width: 42rem; }
+  .timeline-note, .phase-meta p, .stage-meta, .season-note, .score span { color: #44554e; font-size: .88rem; }
+  .timeline-note { margin-top: 0; }
+  .timeline-phase { --track: var(--green); margin-top: 2rem; }
+  .phase-meta { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem 1rem; margin-top: .5rem; }
+  .phase-meta p { margin: 0; }
+  .phase-meta small { color: var(--track); }
+
+  .timeline { border-inline-start: 1px solid var(--track); margin: 1.15rem 0 0 .35rem; padding-inline-start: 1.3rem; }
+  .season + .season { margin-top: 1.35rem; }
+  h4 { display: inline; color: var(--track); font-weight: 700; }
+  .season-note { margin-inline-start: .5rem; }
+  .stages { display: grid; gap: .6rem; margin-top: .45rem; }
+  .milestone { position: relative; }
+  .milestone::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: calc(-1.3rem - 6px);
+    top: .96rem;
+    width: 11px;
+    height: 11px;
+    border: 2px solid var(--track);
+    border-radius: 50%;
+    background: var(--track);
+  }
+  .stage { padding: .7rem .9rem; border: 1px solid var(--line); border-radius: .5rem; background: #fdfdfa; }
+  .pda { background: #e8f0e9; }
+  h5 { margin-bottom: .25rem; font-size: .78rem; font-weight: 700; letter-spacing: .035em; }
+  .stage-meta { margin: 0; }
+  .result { display: flex; align-items: baseline; justify-content: space-between; gap: .25rem 1rem; padding: .35rem 0; }
+  .team-results .result + .result { border-top: 1px solid var(--line); }
+  .score { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: baseline; gap: 0 .65rem; text-align: end; font-variant-numeric: tabular-nums; }
+  .score strong, .score span { white-space: nowrap; }
+  .badge {
+    display: inline-block;
+    margin-inline-start: .4rem;
+    padding: .06rem .35rem;
+    border: 1px solid var(--line);
+    border-radius: .22rem;
+    font-size: .7rem;
+    font-weight: 700;
+    color: #44554e;
+    vertical-align: .1em;
+  }
+  .champion { background: #e8f0e9; border-color: transparent; color: #005e41; }
+  .stage-links { display: flex; flex-wrap: wrap; gap: 0 1rem; margin-top: .2rem; font-size: .82rem; }
+  .stage-links a, .bronze { text-decoration: underline; text-underline-offset: .15em; }
+
+  .student { --track: #765a49; border-top: 1px solid var(--line); padding-top: 1.4rem; }
+  .student-timeline .milestone::before { top: .77rem; background: #f9f9f5; }
+  .student-result { display: grid; grid-template-columns: 6.6rem 1fr; align-items: baseline; gap: .5rem; border-bottom: 1px solid var(--line); padding: .25rem 0; }
+  .bronze { color: #765a49; border-color: transparent; background: #f5e9df; }
+
+  @media (max-width: 600px) {
+    .result { display: block; }
+    .score { justify-content: flex-start; text-align: start; }
+    .student-result { grid-template-columns: 5.2rem 1fr; }
+  }
+</style>
