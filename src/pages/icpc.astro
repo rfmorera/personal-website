@@ -1,6 +1,7 @@
 ---
 import type { MarkdownInstance } from 'astro'
 import Layout from '../Layout.astro'
+import lessons from '../data/icpc-course.json'
 
 interface WritingFrontmatter {
   title: string
@@ -9,6 +10,7 @@ interface WritingFrontmatter {
 }
 
 const courseRepository = 'https://github.com/rfmorera/competitive-programming-course'
+const courseDownload = 'https://raw.githubusercontent.com/rfmorera/competitive-programming-course/main'
 const writing = import.meta.glob<MarkdownInstance<WritingFrontmatter>>('./writing/*.md', { eager: true })
 const articles = Object.values(writing)
   .filter(({ url, frontmatter }) =>
@@ -37,8 +39,31 @@ const articles = Object.values(writing)
 
     <section aria-labelledby="course-index">
       <h2 id="course-index">Course index</h2>
-      <p>Slides and exercises will be listed here as the course materials are added.</p>
-      <a href={courseRepository}>Browse the course repository on GitHub ↗</a>
+      <div lang="es">
+        <p>Presentaciones del curso de programación competitiva, organizadas por semana.</p>
+        <p>Libro base <a href="https://link.springer.com/book/10.1007/978-3-030-39357-1"><cite>Guide to Competitive Programming</cite></a>, de Antti Laaksonen.</p>
+        <ol class="divide-y divide-[var(--line)] border-y border-[var(--line)]">
+          {lessons.map(({ week, title, slides, supplements }) => (
+            <li class="grid gap-2 py-5 sm:grid-cols-[1fr_auto]">
+              <div>
+                <small>Semana {String(week).padStart(2, '0')}</small>
+                <h3 class="mt-1">{title}</h3>
+                {supplements.length > 0 && (
+                  <ul class="mt-3 text-sm">
+                    {supplements.map(({ label, file }) => (
+                      <li><a href={courseDownload + '/' + file}>{label} ↓</a></li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+              <a class="self-center text-sm" href={courseDownload + '/' + slides} aria-label={`Descargar la presentación de la semana ${week}: ${title}`}>
+                PPTX ↓
+              </a>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <p><a href={courseRepository}>Browse the course repository on GitHub ↗</a></p>
     </section>
   </article>
 </Layout>

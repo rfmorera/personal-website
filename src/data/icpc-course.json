@@ -1,0 +1,90 @@
+[
+  {
+    "week": 1,
+    "title": "Introducción, ordenamiento y búsqueda",
+    "slides": "clases/semana-01/introduccion-ordenamiento-busqueda.pptx",
+    "supplements": [
+      {
+        "label": "Guía de la semana 1 (DOCX)",
+        "file": "clases/semana-01/guia.docx"
+      }
+    ]
+  },
+  {
+    "week": 2,
+    "title": "Dos punteros y búsqueda binaria",
+    "slides": "clases/semana-02/dos-punteros-busqueda-binaria.pptx",
+    "supplements": []
+  },
+  {
+    "week": 3,
+    "title": "Programación dinámica",
+    "slides": "clases/semana-03/programacion-dinamica.pptx",
+    "supplements": []
+  },
+  {
+    "week": 4,
+    "title": "Algoritmos de cadenas",
+    "slides": "clases/semana-04/algoritmos-de-cadenas.pptx",
+    "supplements": []
+  },
+  {
+    "week": 5,
+    "title": "Consultas en rango",
+    "slides": "clases/semana-05/consultas-en-rango.pptx",
+    "supplements": []
+  },
+  {
+    "week": 6,
+    "title": "Árbol de segmentos",
+    "slides": "clases/semana-06/arbol-de-segmentos.pptx",
+    "supplements": []
+  },
+  {
+    "week": 7,
+    "title": "Estructuras de datos en árboles",
+    "slides": "clases/semana-07/estructuras-de-datos-en-arboles.pptx",
+    "supplements": [
+      {
+        "label": "Descomposición por centroides (PPTX)",
+        "file": "clases/semana-07/descomposicion-por-centroides.pptx"
+      }
+    ]
+  },
+  {
+    "week": 8,
+    "title": "Conjuntos disjuntos y árboles de expansión mínima",
+    "slides": "clases/semana-08/conjuntos-disjuntos-y-mst.pptx",
+    "supplements": []
+  },
+  {
+    "week": 9,
+    "title": "Flujo máximo",
+    "slides": "clases/semana-09/flujo-maximo.pptx",
+    "supplements": []
+  },
+  {
+    "week": 10,
+    "title": "Ordenamiento topológico y meet in the middle",
+    "slides": "clases/semana-10/ordenamiento-topologico-y-meet-in-the-middle.pptx",
+    "supplements": []
+  },
+  {
+    "week": 11,
+    "title": "Geometría computacional",
+    "slides": "clases/semana-11/geometria-computacional.pptx",
+    "supplements": []
+  },
+  {
+    "week": 12,
+    "title": "Matemática computacional I",
+    "slides": "clases/semana-12/matematica-computacional-i.pptx",
+    "supplements": []
+  },
+  {
+    "week": 13,
+    "title": "Matemática computacional II",
+    "slides": "clases/semana-13/matematica-computacional-ii.pptx",
+    "supplements": []
+  }
+]
