@@ -21,5 +21,3 @@ I like to keep both numbers in view. Line edits help locate the failure. Orders 
 For the next evaluation, keep the attachment and the follow-up together. Add a second case where the follow-up changes the delivery date but leaves the quantity alone. The pair tests whether the system can tell which field the customer changed.
 
 That small contrast is often more useful than another hundred clean invoices.
-
-[Try the numbers in the lab →](/lab/)

@@ -1,27 +1,45 @@
 ---
-const {frontmatter, title=frontmatter?.title}=Astro.props
+const {frontmatter, title=frontmatter?.title, description=frontmatter?.description}=Astro.props
 const name="Rafael Fernández Morera"
-const nav=["Writing","Work","Lab","Library","About"]
+const nav = [
+  { label: 'Writing', href: '/writing/' },
+  { label: 'Reading', href: '/reading/' },
+  { label: 'ICPC', href: '/icpc/' },
+  { label: 'About', href: '/about/' },
+]
+const isWriting = Astro.url.pathname.startsWith('/writing/')
 ---
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>{title ? title+" · "+name : name+" · AI Engineering"}</title>
-<meta name="description" content={title || "Engineering notes on language models, search and competitive programming from Montevideo."}/>
+<meta name="description" content={description || title || "Engineering notes on language models, search and competitive programming from Montevideo."}/>
 <link rel="alternate" type="application/rss+xml" href="/rss.xml"/>
 <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg"/>
 </head>
 <body class="mx-auto max-w-[1160px] px-5 sm:px-12">
 <header class="flex flex-wrap items-center justify-between gap-5 py-7">
 <a class="logo" href="/" aria-label="Rafael Fernández Morera home">rfm<span>.</span></a>
-<nav class="flex gap-4 sm:gap-8">{nav.map(n=><a href={'/'+n.toLowerCase()+'/'} aria-current={Astro.url.pathname.startsWith('/'+n.toLowerCase()+'/')?'page':undefined}>{n}</a>)}</nav>
+<nav class="flex gap-4 sm:gap-8" aria-label="Main navigation">
+  {nav.map(({ label, href }) => (
+    <a href={href} aria-current={Astro.url.pathname === href ? 'page' : Astro.url.pathname.startsWith(href) ? 'location' : undefined}>
+      {label}
+    </a>
+  ))}
+</nav>
 <button aria-label="Search" onclick="document.querySelector('dialog').showModal()"><svg width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="7"/><path d="M15 15L21 21"/></svg></button>
 </header>
 <dialog><form method="dialog"><button class="float-right" aria-label="Close">✕</button></form><label>Search the site<input type="search" placeholder="Try “search” or “orders”" autofocus/></label><div id="hits" aria-live="polite"></div></dialog>
 <main data-pagefind-body>
-{frontmatter ? <article><a href="/writing/">← Writing</a><h1>{title}</h1><small>{frontmatter.topic} / {frontmatter.date}</small><slot/></article> : <slot/>}
+{frontmatter ? (
+  <article>
+    {isWriting && <a href="/writing/">← Writing</a>}
+    <h1>{title}</h1>
+    {frontmatter.topic && frontmatter.date && <small>{frontmatter.topic} / {frontmatter.date}</small>}
+    <slot />
+  </article>
+) : <slot />}
 </main>
-<footer class="flex flex-wrap gap-5 py-8">{["Research","Teaching","Knowledge","Now"].map(n=><a href={'/'+n.toLowerCase()+'/'}>{n}</a>)}<a class="sm:ml-auto" href="https://github.com/rfmorera">GitHub ↗</a><a href="https://www.linkedin.com/in/rfmorera/">LinkedIn ↗</a><a href="/rss.xml">RSS</a></footer>
 <script is:inline>
 const input=document.querySelector('dialog input'), hits=document.querySelector('#hits')
 let seq=0
@@ -52,7 +70,6 @@ input.oninput=async()=>{
 @import "tailwindcss";
 :root{background:#f9f9f5;color:#152823;font:17px/1.6 Arial,sans-serif;--green:#007350;--line:#cdd6cf}
 header, .row{border-bottom:1px solid var(--line)}
-footer{border-top:1px solid var(--line);font-size:.85rem}
 nav{font-size:.9rem}
 .logo{font:bold 34px Georgia;letter-spacing:-2px}
 a:hover, button:hover,[aria-current],span,article a{color:var(--green)}

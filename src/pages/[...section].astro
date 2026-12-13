@@ -1,22 +1,14 @@
 ---
 import Layout from '../Layout.astro'
 export function getStaticPaths(){
-  return [undefined,'work','writing','about','lab','library','research','teaching','knowledge','now'].map(section=>({params:{section}}))
+  return [undefined,'writing','research','now'].map(section=>({params:{section}}))
 }
 const s=Astro.params.section
 const posts=Object.values(import.meta.glob('./writing/*.md',{eager:true})).sort((a,b)=>b.frontmatter.date.localeCompare(a.frontmatter.date))
 const pages={
- work:[
- ['Canals · LLM engineering','I lead work on turning email threads and attachments into structured orders. My team uses corrections from reviewers to find where extraction breaks down.','/writing/orders/'],
- ['Mercado Libre · Search & NLP','I worked on identifying pages competing for the same search intent, from comparing product lists to clustering queries.','/writing/search/'],
- ['MoneyCall · Co-founder & CTO','I’m building a personal finance app around a question that a bank balance alone can’t answer. How much can I spend before my next paycheck?','https://moneycall.io/'],
- ['ICPC · Competitive programming','I coach teams at Universidad ORT Uruguay and build tools to plan practice around their contest history.','/teaching/']],
- about:[['Based in Montevideo, Uruguay','I’m Rafael, a software engineer, teacher and founder. I started out working on simulations. Years later, I wired up controllers for the machines in a laundry business I ran. I still like working where software changes what happens in the physical world.','/work/'],['Get in touch','I’m happy to talk about applied AI, search or training a programming team.','https://www.linkedin.com/in/rfmorera/']],
- research:[['Outliers in multi-label data','My research explored how rough set theory can help identify unusual examples when each observation has multiple labels. A rare combination can be meaningful even when each label is common.'],['Evaluating extraction','How much does a better line-level score change the workload for someone reviewing entire orders?','/lab/']],
- teaching:[['Universidad ORT Uruguay','I teach Java and competitive programming. One exercise I like is to write the slow, obvious solution first and use it to test the fast one.'],['Coaching for ICPC','After a contest, pick one problem the team almost solved. Reconstruct the missing idea, implement it without the editorial, then try a related problem a week later.','/knowledge/']],
- knowledge:[['Jaccard similarity','Divide the number of shared items by the number of distinct items across both sets. Useful for comparing search results when rank is secondary.','/writing/search/'],['Unit of evaluation','A model predicts fields. A person reviews orders. Group the predictions by the unit that triggers work before estimating the cost of mistakes.','/lab/']],
- now:[['December 2026','I’m working on order extraction at Canals, building MoneyCall and exploring how an AI coach could adapt a team’s practice plan after each contest.','/work/']],
- library:[['Introduction to Information Retrieval','Book · Manning, Raghavan & Schütze — Chapters 8 and 16 cover evaluation and clustering.','https://nlp.stanford.edu/IR-book/'],['Competitive Programmer’s Handbook','Book · Antti Laaksonen — A reference for dynamic programming and graph algorithms.','https://cses.fi/book/book.pdf'],['Attention Is All You Need','Paper · Vaswani et al. — Start with the diagram of the encoder and decoder, then trace a single token through self-attention.','https://arxiv.org/abs/1706.03762']]
+ research:[['Outliers in multi-label data','My research explored how rough set theory can help identify unusual examples when each observation has multiple labels. A rare combination can be meaningful even when each label is common.'],['Evaluating extraction','How much does a better line-level score change the workload for someone reviewing entire orders?','/writing/orders/']],
+ now:[['December 2026','I’m working on order extraction at Canals, building MoneyCall and exploring how an AI coach could adapt a team’s practice plan after each contest.','/about/#experience']],
+
 }
 const title=s && s[0].toUpperCase()+s.slice(1)
 ---
@@ -25,35 +17,22 @@ const title=s && s[0].toUpperCase()+s.slice(1)
 <div><small>Engineer / Researcher / Builder</small>
 <h1>Rafael Fernández<br/>Morera<span>.</span></h1>
 <p>Building intelligent systems.<br/>Exploring ideas. Sharing what I learn.</p>
-<div class="flex gap-7 items-center mt-8"><a class="cta" href="/work/">Explore my work ↗</a><a href="/about/">About me →</a></div></div>
+<div class="mt-8"><a class="cta inline-block" href="/about/">About me →</a></div></div>
 <svg viewBox="0 0 440 390" aria-hidden="true">
 {Array.from({length:72},(_,i)=><ellipse cx="220" cy="195" rx={110+55*Math.sin(i*Math.PI/36)} ry="78" transform={'rotate('+i*5+' 220 195) translate(30 0)'} fill="none" stroke="#007350" stroke-width=".85"/>)}
 <circle cx="220" cy="195" r="10" fill="#e65b32"/>
 </svg></section> : <article><small>RFM / {s}</small><h1>{title}</h1></article>}
 {(!s||s==='writing')&&<div class:list={{narrow:s}}>
-{!s&&<div class="flex justify-between items-baseline"><h2>Latest writing</h2><a href="/writing/">View all →</a></div>}
+{!s && <div class="flex justify-between items-baseline"><h2>Latest writing</h2><a href="/writing/">View all →</a></div>}
+{s === 'writing' && <a href="/rss.xml" class="text-sm text-[var(--green)]">RSS feed</a>}
 {posts.map(({url,frontmatter:f})=><a class="row" href={url}><div><small>{f.topic} · {f.date}</small><h3 class="mt-2">{f.title}</h3></div><span>↗</span></a>)}</div>}
 {s&&pages[s]&&<article>{pages[s].map(([name,body,url])=><section><h2>{name}</h2><p>{body}</p>{url&&<a href={url}>{url.startsWith('/')?'Read more →':'Visit '+new URL(url).hostname+' ↗'}</a>}</section>)}</article>}
-{s==='lab'&&<article><h2>Same accuracy, different workload</h2><p>Imagine 100 orders with ten lines each. Move the slider to distribute the same ten errors across more orders. Each colored square represents an order that needs review.</p>
-<label>Orders affected <output>5</output> / 100<input type="range" min="1" max="10" value="5"/></label>
-<div class="grid grid-cols-10 gap-1 max-w-sm">{Array.from({length:100},(_,i)=><i class:list={['h-4',{hit:i<5}]}/>)}</div>
-<p>Line accuracy stays at 99%. <strong aria-live="polite">95 orders pass untouched.</strong></p><a href="/writing/orders/">Read the reasoning →</a></article>}
 </Layout>
-<script>
-const slider=document.querySelector('input[type=range]')
-slider?.addEventListener('input',()=>{
- const n=Number(slider.value)
- document.querySelector('output').value=String(n)
- document.querySelector('strong').textContent=(100-n)+' orders pass untouched.'
- document.querySelectorAll('i').forEach((el,i)=>el.classList.toggle('hit',i<n))
-})
-</script>
 <style>
 .hero{border-bottom:1px solid var(--line);padding-bottom:4rem;margin-bottom:1rem}
 .hero p{font:1.36rem/1.45 Georgia,serif}
 .cta{background:#006747;color:white;padding:12px 18px;border-radius:5px}
 .cta:hover{background:#164335}
 .narrow{max-width:720px;margin:auto}
-i{background:#dce6df}.hit{background:#c04d27}
 @media(max-width:767px){svg{width:70%;margin:2rem auto 0}.hero{padding-bottom:1rem}.cta{padding:10px;font-size:15px}}
 </style>
