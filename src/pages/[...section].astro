@@ -17,11 +17,30 @@ const title=s && s[0].toUpperCase()+s.slice(1)
 <div><small>Engineer / Researcher / Builder</small>
 <h1>Rafael Fernández<br/>Morera<span>.</span></h1>
 <p>Building intelligent systems.<br/>Exploring ideas. Sharing what I learn.</p>
-<div class="mt-8"><a class="cta inline-block" href="/about/">About me →</a></div></div>
+<div class="mt-8"><a class="cta inline-block" href="/portfolio/">Explore my portfolio →</a></div></div>
 <svg viewBox="0 0 440 390" aria-hidden="true">
 {Array.from({length:72},(_,i)=><ellipse cx="220" cy="195" rx={110+55*Math.sin(i*Math.PI/36)} ry="78" transform={'rotate('+i*5+' 220 195) translate(30 0)'} fill="none" stroke="#007350" stroke-width=".85"/>)}
 <circle cx="220" cy="195" r="10" fill="#e65b32"/>
 </svg></section> : <article><small>RFM / {s}</small><h1>{title}</h1></article>}
+{!s && (
+  <section aria-labelledby="selected-work">
+    <h2 id="selected-work">Selected work</h2>
+    <div class="grid gap-4 md:grid-cols-2">
+      <a class="project-card" href="/portfolio/#canals">
+        <small>Canals · LLM engineering</small>
+        <h3>85% lower LLM cost</h3>
+        <p>Used reviewer corrections to improve prompts for extracting orders from emails and attachments.</p>
+        <span>Read case study →</span>
+      </a>
+      <a class="project-card" href="/portfolio/#mercado-libre">
+        <small>Mercado Libre · Search and NLP</small>
+        <h3>2.7% measured revenue lift</h3>
+        <p>Used search results to test which queries should share a page, then developed an NLP approach.</p>
+        <span>Read case study →</span>
+      </a>
+    </div>
+  </section>
+)}
 {(!s||s==='writing')&&<div class:list={{narrow:s}}>
 {!s && <div class="flex justify-between items-baseline"><h2>Latest writing</h2><a href="/writing/">View all →</a></div>}
 {s === 'writing' && <a href="/rss.xml" class="text-sm text-[var(--green)]">RSS feed</a>}
@@ -34,5 +53,17 @@ const title=s && s[0].toUpperCase()+s.slice(1)
 .cta{background:#006747;color:white;padding:12px 18px;border-radius:5px}
 .cta:hover{background:#164335}
 .narrow{max-width:720px;margin:auto}
+.project-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 1.4rem;
+}
+.project-card h3 { margin-top: .65rem; }
+.project-card p { margin: .85rem 0 1.2rem; }
+.project-card span { margin-top: auto; font-size: .9rem; }
+.project-card:hover { border-color: var(--green); }
 @media(max-width:767px){svg{width:70%;margin:2rem auto 0}.hero{padding-bottom:1rem}.cta{padding:10px;font-size:15px}}
 </style>
