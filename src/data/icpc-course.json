@@ -1,67 +1,67 @@
 [
   {
     "week": 1,
-    "title": "Introducción, ordenamiento y búsqueda",
+    "title": "Introduction, Sorting, and Searching",
     "slides": "clases/semana-01/introduccion-ordenamiento-busqueda.pdf"
   },
   {
     "week": 2,
-    "title": "Dos punteros y búsqueda binaria",
+    "title": "Two Pointers and Binary Search",
     "slides": "clases/semana-02/dos-punteros-busqueda-binaria.pdf"
   },
   {
     "week": 3,
-    "title": "Programación dinámica",
+    "title": "Dynamic Programming",
     "slides": "clases/semana-03/programacion-dinamica.pdf"
   },
   {
     "week": 4,
-    "title": "Algoritmos de cadenas",
+    "title": "String Algorithms",
     "slides": "clases/semana-04/algoritmos-de-cadenas.pdf"
   },
   {
     "week": 5,
-    "title": "Consultas en rango",
+    "title": "Range Queries",
     "slides": "clases/semana-05/consultas-en-rango.pdf"
   },
   {
     "week": 6,
-    "title": "Árbol de segmentos",
+    "title": "Segment Trees",
     "slides": "clases/semana-06/arbol-de-segmentos.pdf"
   },
   {
     "week": 7,
-    "title": "Estructuras de datos en árboles",
+    "title": "Data Structures on Trees",
     "slides": "clases/semana-07/estructuras-de-datos-en-arboles.pdf"
   },
   {
     "week": 8,
-    "title": "Conjuntos disjuntos y árboles de expansión mínima",
+    "title": "Disjoint Sets and Minimum Spanning Trees",
     "slides": "clases/semana-08/conjuntos-disjuntos-y-mst.pdf"
   },
   {
     "week": 9,
-    "title": "Flujo máximo",
+    "title": "Maximum Flow",
     "slides": "clases/semana-09/flujo-maximo.pdf"
   },
   {
     "week": 10,
-    "title": "Ordenamiento topológico y meet in the middle",
+    "title": "Topological Sorting and Meet-in-the-Middle",
     "slides": "clases/semana-10/ordenamiento-topologico-y-meet-in-the-middle.pdf"
   },
   {
     "week": 11,
-    "title": "Geometría computacional",
+    "title": "Computational Geometry",
     "slides": "clases/semana-11/geometria-computacional.pdf"
   },
   {
     "week": 12,
-    "title": "Matemática computacional I",
+    "title": "Computational Mathematics I",
     "slides": "clases/semana-12/matematica-computacional-i.pdf"
   },
   {
     "week": 13,
-    "title": "Matemática computacional II",
+    "title": "Computational Mathematics II",
     "slides": "clases/semana-13/matematica-computacional-ii.pdf"
   }
 ]

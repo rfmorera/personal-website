@@ -39,16 +39,16 @@ const articles = Object.values(writing)
 
     <section aria-labelledby="ort-icpc-results">
       <h2 id="ort-icpc-results">ORT ICPC results</h2>
-      <ul lang="es">
+      <ul>
         <li class="row">
           <div>
             <small>Regional 2025</small>
             <h3 class="mt-2">
-              <a href="https://www.ort.edu.uy/novedades/estudiantes-de-ort-entre-los-mejores-de-latinoamerica-en-programacion">
-                Estudiantes de ORT entre los mejores de Latinoamérica en programación
+              <a href="https://www.ort.edu.uy/en/news/ort-students-rank-among-the-best-in-latin-america-in-programming">
+                ORT Students Rank Among the Best in Latin America in Programming
               </a>
             </h3>
-            <p class="mb-0">El equipo quedó 40.º de 558 y clasificó a Programadores de América 2026.</p>
+            <p class="mb-0">The team placed 40th out of 558 and qualified for the 2026 ICPC Latin America Championship.</p>
           </div>
         </li>
         <li class="row">
@@ -56,10 +56,10 @@ const articles = Object.values(writing)
             <small>Regional 2024</small>
             <h3 class="mt-2">
               <a href="https://fi.ort.edu.uy/novedades/estudiantes-de-ort-representaran-a-uruguay-en-la-competencia-de-programacion-en-brasil">
-                Estudiantes de ORT representarán a Uruguay en la Competencia de Programación en Brasil
+                ORT Students to Represent Uruguay at the Programming Championship in Brazil (Spanish)
               </a>
             </h3>
-            <p class="mb-0">El equipo quedó 100.º de 524 y clasificó a Programadores de América 2025.</p>
+            <p class="mb-0">The team placed 100th out of 524 and qualified for the 2025 ICPC Latin America Championship.</p>
           </div>
         </li>
       </ul>
@@ -67,16 +67,16 @@ const articles = Object.values(writing)
 
     <section aria-labelledby="course-index">
       <h2 id="course-index">Course index</h2>
-      <div lang="es">
-        <p>Presentaciones del curso de programación competitiva, organizadas por semana.</p>
-        <p>Libro base <a href="https://link.springer.com/book/10.1007/978-3-030-39357-1"><cite>Guide to Competitive Programming</cite></a>, de Antti Laaksonen.</p>
+      <div>
+        <p>Download the competitive programming slides by week. The slides are in Spanish.</p>
+        <p>Course textbook <a href="https://link.springer.com/book/10.1007/978-3-030-39357-1"><cite>Guide to Competitive Programming</cite></a> by Antti Laaksonen.</p>
         <table class="w-full border-collapse text-left text-sm sm:text-base">
-          <caption class="sr-only">Presentaciones por semana</caption>
+          <caption class="sr-only">Course slides by week</caption>
           <thead>
             <tr class="border-y border-[var(--line)]">
-              <th class="py-3 pr-3" scope="col">Semana</th>
-              <th class="py-3 pr-3" scope="col">Tema</th>
-              <th class="py-3 text-right" scope="col">Material</th>
+              <th class="py-3 pr-3" scope="col">Week</th>
+              <th class="py-3 pr-3" scope="col">Topic</th>
+              <th class="py-3 text-right" scope="col">Download</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-[var(--line)] border-b border-[var(--line)]">
@@ -90,7 +90,7 @@ const articles = Object.values(writing)
                   <a
                     class="whitespace-nowrap underline underline-offset-4"
                     href={courseDownload + '/' + slides}
-                    aria-label={`Descargar la presentación de la semana ${week}: ${title} (PDF)`}
+                    aria-label={`Download week ${week} slides, ${title} (PDF)`}
                   >
                     PDF ↓
                   </a>
@@ -100,7 +100,15 @@ const articles = Object.values(writing)
           </tbody>
         </table>
         <h3 class="mt-8 mb-3" id="extras">Extras</h3>
-        <a href={courseDownload + '/extras/descomposicion-por-centroides.pdf'}>Descomposición por centroides (PDF) ↓</a>
+        <ul class="list-disc space-y-3 pl-5">
+          <li><a href={courseDownload + '/extras/descomposicion-por-centroides.pdf'}>Centroid Decomposition (PDF) ↓</a></li>
+          <li>
+            <a href={courseDownload + '/team-references/kfp-2014/reference.pdf'}>KFP Team Reference (PDF) ↓</a>
+            <span class="text-sm"> · </span>
+            <a class="text-sm" href={courseRepository + '/tree/main/team-references/kfp-2014'}>Source files</a>
+            <p class="mt-1 mb-0 text-sm">A contest notebook from my UCLV team, KFP. The original credits Rafael Fernández Morera and Ruddy Guerrero Alvarez.</p>
+          </li>
+        </ul>
       </div>
       <p><a href={courseRepository}>Browse the course repository on GitHub ↗</a></p>
     </section>
