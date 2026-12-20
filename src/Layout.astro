@@ -2,11 +2,10 @@
 const {frontmatter, title=frontmatter?.title, description=frontmatter?.description}=Astro.props
 const name="Rafael Fernández Morera"
 const nav = [
-  { label: 'Portfolio', href: '/portfolio/' },
-  { label: 'Writing', href: '/writing/' },
-  { label: 'Reading', href: '/reading/' },
-  { label: 'ICPC', href: '/icpc/' },
   { label: 'About', href: '/about/' },
+  { label: 'Portfolio', href: '/portfolio/' },
+  { label: 'ICPC', href: '/icpc/' },
+  { label: 'Reading', href: '/reading/' },
 ]
 const isWriting = Astro.url.pathname.startsWith('/writing/')
 ---

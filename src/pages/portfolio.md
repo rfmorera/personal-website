@@ -1,22 +1,20 @@
 ---
 layout: ../Layout.astro
 title: Portfolio
-description: Case studies in production LLM extraction at Canals and search optimization at Mercado Libre.
+description: Case studies in LLM order extraction, search and NLP, personal finance, and AI-assisted competitive programming.
 ---
 
-Two projects where I used feedback from production systems to decide what to build and how to measure it.
+[Canals](#canals) · [Mercado Libre](#mercado-libre) · [MoneyCall](#moneycall) · [ICPC](#icpc)
 
 ## Canals
 
-**LLM order extraction · 85% lower LLM cost**
+**LLM order extraction · 10% fewer orders needed edits**
 
-**Problem.** Turning an email thread into an order means reconciling the attachment with what the customer says later in the conversation. A quantity can be read correctly from the attachment and still be wrong for the final order.
+**Problem.** Customers often place orders across an email thread and one or more attachments. When the extraction misses a line item, someone has to catch and correct it before the order can go through.
 
-**My role.** I lead engineering work on order extraction. I used corrections from reviewed orders to identify recurring mistakes and guide prompt revisions. I tracked line-item edits alongside the share of orders that needed an edit. The first metric shows where extraction breaks down. The second measures how often a person has to step in.
+**My role.** I led the engineering work and used reviewer corrections to decide which errors to prioritize. I measured line-item edits and the share of orders that required any edit. The first helped locate recurring errors. The second tracked how often a reviewer had to step in.
 
-**Result.** The prompt optimization work reduced LLM cost by 85%.
-
-[Read more about measuring order accuracy](/writing/orders/)
+**Result.** The changes reduced line-item edits by 7% and orders requiring edits by 10% in the evaluated workflow.
 
 ## Mercado Libre
 
@@ -28,4 +26,24 @@ Two projects where I used feedback from production systems to decide what to bui
 
 **Result.** The analysis measured a 2.7% revenue lift in the evaluated scope.
 
-[Read more about the first search experiment](/writing/search/)
+## MoneyCall
+
+**Co-founder and former CTO · Safe to Spend**
+
+**Problem.** A bank balance tells you how much money is in your account. Upcoming bills can make it a poor guide for how much you can spend before your next paycheck.
+
+**My role.** I co-founded MoneyCall and led engineering. We built Safe to Spend around the pay period, combining linked account data with expected income and commitments so users could see what they had left to spend.
+
+**Result.** We shipped Safe to Spend as a core feature of the personal finance app.
+
+## ICPC
+
+**Universidad ORT Uruguay · AI-assisted team training**
+
+**Problem.** Contest scores show how a team placed. Planning the next week of training requires knowing which topics the team handles well and where it gets stuck.
+
+**My role.** I built a tool with the teams that uses public online judge data to profile skills by topic. It lets coaches compare teams, pick topics to practice, and revisit the plan after each contest or mock contest.
+
+**Result.** A coach can use the profile to turn contest history into a daily practice plan. An AI tutor also helps students work through unsolved problems after a contest.
+
+[See ICPC results and course materials](/icpc/)
