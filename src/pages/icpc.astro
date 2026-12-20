@@ -13,7 +13,13 @@ const coachingSeasons = [
     regional: {
       year: 2026,
       teams: [
-        { name: 'ORT 1 · 50ceanos', rank: '27th of 528', solved: 9, badge: 'National Champion' },
+        {
+          name: 'ORT 1 · 50ceanos',
+          rank: '27th of 528',
+          solved: 9,
+          badge: 'National Champion',
+          nationalRecord: true,
+        },
         { name: 'ORT 2 · algo con carácter', rank: '119th of 528', solved: 5 },
       ],
     },
@@ -22,7 +28,6 @@ const coachingSeasons = [
       location: 'Monterrey, Mexico · July 13–17, 2027',
       team: 'ORT 1 · 50ceanos',
       result: 'Qualified to represent Uruguay',
-      href: 'https://scorelatam.naquadah.com.br/latam-2026/classificados.html',
     },
   },
   {
@@ -41,7 +46,6 @@ const coachingSeasons = [
       team: 'Dividimos y no Conquistamos',
       result: '31st of 41',
       solved: 4,
-      href: 'https://scorelatam.naquadah.com.br/pda26/',
       news: { href: ortNews2025, label: 'ORT qualification coverage' },
     },
   },
@@ -61,7 +65,6 @@ const coachingSeasons = [
       team: 'Dividimos y No Conquistamos',
       result: '36th of 40',
       solved: 2,
-      href: 'https://scorelatam.naquadah.com.br/pda25/',
       news: { href: ortNews2024, label: 'ORT qualification coverage (Spanish)' },
     },
   },
@@ -89,7 +92,7 @@ const studentSeasons = [
 <Layout title="ICPC" description="My ICPC results as a coach and student competitor, plus competitive programming course materials.">
   <article class="icpc-page">
     <h1>ICPC</h1>
-    <p>The International Collegiate Programming Contest (ICPC) is a global competition where university teams solve algorithmic problems under time pressure. Competing in ICPC gave me a strong foundation and a lasting interest in mathematics, algorithms, data structures, and optimization.</p>
+    <p>The <a class="underline underline-offset-4" href="https://icpc.global/">International Collegiate Programming Contest (ICPC)</a> is a global competition where university teams solve algorithmic problems under time pressure. Competing in ICPC gave me a strong foundation and a lasting interest in mathematics, algorithms, data structures, and optimization.</p>
 
     <section aria-labelledby="ort-icpc-results">
       <h2 id="ort-icpc-results">Competition timeline</h2>
@@ -119,10 +122,9 @@ const studentSeasons = [
                           {pda.solved && <span>{pda.solved} solved</span>}
                         </div>
                       </div>
-                      <div class="stage-links">
-                        <a href={pda.href}>{pda.solved ? 'PdA standings' : 'Official qualification list'}</a>
-                        {pda.news && <a href={pda.news.href}>{pda.news.label}</a>}
-                      </div>
+                      {pda.news && (
+                        <div class="stage-links"><a href={pda.news.href}>{pda.news.label}</a></div>
+                      )}
                     </div>
                   </li>
                 )}
@@ -130,11 +132,12 @@ const studentSeasons = [
                   <div class="stage">
                     <h5>Latin America Regional {regional.year}</h5>
                     <ul class="team-results">
-                      {regional.teams.map(({ name, rank, solved, badge }) => (
+                      {regional.teams.map(({ name, rank, solved, badge, nationalRecord }) => (
                         <li class="result">
                           <div>
                             <strong>{name}</strong>
                             {badge && <span class:list={['badge', badge === 'National Champion' && 'champion']}>{badge}</span>}
+                            {nationalRecord && <span class="badge">Uruguay’s best-ever regional finish</span>}
                           </div>
                           <div class="score">
                             <strong>{rank}</strong>
@@ -143,10 +146,9 @@ const studentSeasons = [
                         </li>
                       ))}
                     </ul>
-                    <div class="stage-links">
-                      <a href={`https://scorelatam.naquadah.com.br/latam-${regional.year}/`}>Regional standings</a>
-                      {regional.news && <a href={regional.news.href}>{regional.news.label}</a>}
-                    </div>
+                    {regional.news && (
+                      <div class="stage-links"><a href={regional.news.href}>{regional.news.label}</a></div>
+                    )}
                   </div>
                 </li>
               </ol>
@@ -169,11 +171,7 @@ const studentSeasons = [
                 <div class="result">
                   <div>
                     <strong>KFP</strong>
-                    {badge && (
-                      <a class="badge bronze" href="https://www.icpccaribe.org/icpc-caribe/podios-de-los-concursos-regionales-caribe%C3%B1os-del-icpc">
-                        {badge}
-                      </a>
-                    )}
+                    {badge && <span class="badge bronze">{badge}</span>}
                   </div>
                   <div class="score">
                     <strong>{rank}</strong>
@@ -285,7 +283,7 @@ const studentSeasons = [
   }
   .champion { background: #e8f0e9; border-color: transparent; color: #005e41; }
   .stage-links { display: flex; flex-wrap: wrap; gap: 0 1rem; margin-top: .2rem; font-size: .82rem; }
-  .stage-links a, .bronze { text-decoration: underline; text-underline-offset: .15em; }
+  .stage-links a { text-decoration: underline; text-underline-offset: .15em; }
 
   .student { --track: #765a49; border-top: 1px solid var(--line); padding-top: 1.4rem; }
   .student-timeline .milestone::before { top: .77rem; background: #f9f9f5; }
