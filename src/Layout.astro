@@ -3,11 +3,9 @@ const {frontmatter, title=frontmatter?.title, description=frontmatter?.descripti
 const name="Rafael Fernández Morera"
 const nav = [
   { label: 'About', href: '/about/' },
-  { label: 'Portfolio', href: '/portfolio/' },
+  { label: 'Library', href: '/library/' },
   { label: 'ICPC', href: '/icpc/' },
-  { label: 'Reading', href: '/reading/' },
 ]
-const isWriting = Astro.url.pathname.startsWith('/writing/')
 ---
 <!doctype html>
 <html lang="en"><head>
@@ -33,7 +31,6 @@ const isWriting = Astro.url.pathname.startsWith('/writing/')
 <main data-pagefind-body>
 {frontmatter ? (
   <article>
-    {isWriting && <a href="/writing/">← Writing</a>}
     <h1>{title}</h1>
     {frontmatter.topic && frontmatter.date && <small>{frontmatter.topic} / {frontmatter.date}</small>}
     <slot />

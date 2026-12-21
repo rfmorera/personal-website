@@ -1,0 +1,13 @@
+---
+title: "Introduction to Information Retrieval"
+category: reading-notes
+topic: "Book"
+description: "A reference for evaluating and clustering search results."
+order: 1
+---
+
+Christopher D. Manning, Prabhakar Raghavan, and Hinrich Schütze
+
+Chapters 8 and 16 cover evaluation and clustering.
+
+[Read the book](https://nlp.stanford.edu/IR-book/)

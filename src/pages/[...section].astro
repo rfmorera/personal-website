@@ -1,12 +1,11 @@
 ---
 import Layout from '../Layout.astro'
 export function getStaticPaths(){
-  return [undefined,'writing','research','now'].map(section=>({params:{section}}))
+  return [undefined,'research','now'].map(section=>({params:{section}}))
 }
 const s=Astro.params.section
-const posts=Object.values(import.meta.glob('./writing/*.md',{eager:true})).sort((a,b)=>b.frontmatter.date.localeCompare(a.frontmatter.date))
 const pages={
- research:[['Outliers in multi-label data','My research explored how rough set theory can help identify unusual examples when each observation has multiple labels. A rare combination can be meaningful even when each label is common.'],['Evaluating extraction','How much does a better line-level score change the workload for someone reviewing entire orders?','/writing/orders/']],
+ research:[['Outliers in multi-label data','My research explored how rough set theory can help identify unusual examples when each observation has multiple labels. A rare combination can be meaningful even when each label is common.'],['Evaluating extraction','How much does a better line-level score change the workload for someone reviewing entire orders?','/library/orders/']],
  now:[['December 2026','I’m working on order extraction at Canals and exploring how an AI coach could adapt a team’s practice plan after each contest.','/about/#experience']],
 
 }
@@ -19,7 +18,7 @@ const title=s && s[0].toUpperCase()+s.slice(1)
 <p class="hero-tagline">Building intelligent systems.</p>
 <p>I lead engineering work on production AI systems. My work spans LLMs, search, and optimization.</p>
 <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-  <a class="cta inline-block" href="/portfolio/">Explore my work →</a>
+  <a class="cta inline-block" href="/library/?category=case-studies">Explore my work →</a>
   <a class="text-link" href="/about/">About me</a>
 </div></div>
 <svg viewBox="0 0 440 390" aria-hidden="true">
@@ -31,19 +30,19 @@ const title=s && s[0].toUpperCase()+s.slice(1)
     <section aria-labelledby="selected-work">
       <h2 id="selected-work">Selected work</h2>
       <div class="grid gap-4 md:grid-cols-3">
-        <a class="project-card" href="/portfolio/#canals">
+        <a class="project-card" href="/library/canals/">
           <small>Canals · LLM engineering</small>
           <h3>10% fewer orders needed edits</h3>
           <p>Used reviewer corrections to find where extraction missed items and measure how often people had to fix the result.</p>
           <span>Read the Canals case study →</span>
         </a>
-        <a class="project-card" href="/portfolio/#mercado-libre">
-          <small>Mercado Libre · Search and NLP</small>
+        <a class="project-card" href="/library/mercado-libre/">
+          <small>Mercado Libre · SEO and NLP</small>
           <h3>2.7% measured revenue lift</h3>
           <p>Used search results and NLP to group pages with the same intent. The lift was measured in the evaluated scope.</p>
           <span>Read the Mercado Libre case study →</span>
         </a>
-        <a class="project-card" href="/portfolio/#moneycall">
+        <a class="project-card" href="/library/moneycall/">
           <small>MoneyCall · Co-founder and former CTO</small>
           <h3>Safe to Spend</h3>
           <p>Built a way to see how much you can spend before payday while accounting for upcoming commitments.</p>
@@ -63,7 +62,7 @@ const title=s && s[0].toUpperCase()+s.slice(1)
       </p>
       <ul class="flex flex-wrap gap-x-6 gap-y-3">
         <li><a class="text-link" href="/icpc/">ICPC results and course materials →</a></li>
-        <li><a class="text-link" href="/portfolio/#icpc">AI-assisted team training →</a></li>
+        <li><a class="text-link" href="/library/icpc/">AI-assisted team training →</a></li>
         <li><a class="text-link" href="/research/">Research →</a></li>
       </ul>
     </section>
@@ -78,17 +77,6 @@ const title=s && s[0].toUpperCase()+s.slice(1)
     </section>
   </>
 )}
-{s === 'writing' && (
-  <div class="narrow">
-    <a href="/rss.xml" class="text-sm text-[var(--green)]">RSS feed</a>
-    {posts.map(({url, frontmatter}) => (
-      <a class="row" href={url}>
-        <div><small>{frontmatter.topic} · {frontmatter.date}</small><h3 class="mt-2">{frontmatter.title}</h3></div>
-        <span aria-hidden="true">↗</span>
-      </a>
-    ))}
-  </div>
-)}
 {s&&pages[s]&&<article>{pages[s].map(([name,body,url])=><section><h2>{name}</h2><p>{body}</p>{url&&<a href={url}>{url.startsWith('/')?'Read more →':'Visit '+new URL(url).hostname+' ↗'}</a>}</section>)}</article>}
 </Layout>
 <style>
@@ -101,7 +89,6 @@ const title=s && s[0].toUpperCase()+s.slice(1)
 .text-link { color: var(--green); text-decoration: underline; text-underline-offset: .2em; }
 .cta{background:#006747;color:white;padding:12px 18px;border-radius:5px}
 .cta:hover{background:#164335}
-.narrow{max-width:720px;margin:auto}
 .project-card {
   display: flex;
   flex-direction: column;

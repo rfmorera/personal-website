@@ -1,0 +1,111 @@
+---
+import Layout from '../../Layout.astro'
+import { categoryLabels, getLibraryEntries } from '../../lib/library'
+
+const entries = await getLibraryEntries()
+const filters = [['all', 'All'], ...Object.entries(categoryLabels)]
+---
+
+<Layout title="Library" description="Engineering case studies, technical notes, and notes on what I’m reading.">
+  <article class="library">
+    <h1>Library</h1>
+    <p>Engineering case studies, technical notes, and notes on what I’m reading.</p>
+
+    <div class="filters" role="group" aria-label="Filter by category" data-library-filters data-pagefind-ignore hidden>
+      {filters.map(([value, label]) => (
+        <button type="button" data-filter={value} aria-pressed={value === 'all'} aria-controls="library-entries">
+          {label}
+        </button>
+      ))}
+    </div>
+    <p class="sr-only" aria-live="polite" data-filter-status></p>
+
+    <ul id="library-entries">
+      {entries.map(({ id, data }) => (
+        <li data-category={data.category}>
+          <a class="entry-link" href={`/library/${id}/`}>
+            <div>
+              <small>{categoryLabels[data.category]} · {data.topic}</small>
+              <h2>{data.title}</h2>
+              <p>{data.description}</p>
+            </div>
+            <span aria-hidden="true">→</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </article>
+</Layout>
+
+<script>
+  const filters = document.querySelector('[data-library-filters]')
+  const status = document.querySelector('[data-filter-status]')
+
+  if (filters && status) {
+    const buttons = [...filters.querySelectorAll<HTMLButtonElement>('[data-filter]')]
+    const entries = [...document.querySelectorAll<HTMLElement>('#library-entries [data-category]')]
+
+    function applyFilter(category: string) {
+      let count = 0
+      for (const entry of entries) {
+        entry.hidden = category !== 'all' && entry.dataset.category !== category
+        if (!entry.hidden) count++
+      }
+      for (const button of buttons) {
+        button.setAttribute('aria-pressed', String(button.dataset.filter === category))
+      }
+      status!.textContent = `${count} ${count === 1 ? 'entry' : 'entries'} shown`
+    }
+
+    function filterFromUrl() {
+      const category = new URL(location.href).searchParams.get('category')
+      applyFilter(buttons.some(button => button.dataset.filter === category) ? category! : 'all')
+    }
+
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        const category = button.dataset.filter ?? 'all'
+        if (button.getAttribute('aria-pressed') === 'true') return
+
+        const url = new URL(location.href)
+        if (category === 'all') url.searchParams.delete('category')
+        else url.searchParams.set('category', category)
+        history.pushState(null, '', url)
+        applyFilter(category)
+      })
+    }
+
+    filterFromUrl()
+    window.addEventListener('popstate', filterFromUrl)
+    filters.removeAttribute('hidden')
+  }
+</script>
+
+<style>
+  .library { max-width: 49rem; }
+  .filters { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.5rem 0 1rem; }
+  .filters[hidden] { display: none; }
+  .filters button {
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: .35rem .85rem;
+    font-size: .9rem;
+  }
+  .filters button:hover { border-color: var(--green); }
+  .filters button[aria-pressed="true"] {
+    background: var(--green);
+    border-color: var(--green);
+    color: white;
+  }
+  .entry-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .entry-link h2 { margin: .25rem 0; font-size: clamp(1.4rem, 4vw, 1.9rem); color: #152823; }
+  .entry-link:hover h2 { color: var(--green); }
+  .entry-link p { margin: .35rem 0 0; font-size: .95rem; }
+</style>

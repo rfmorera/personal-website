@@ -1,7 +1,22 @@
 import rss from '@astrojs/rss'
-export const GET=({site})=>rss({
- site,title:'Rafael Fernández Morera',description:'Notes on applied AI and engineering',
- items:Object.values(import.meta.glob('./writing/*.md',{eager:true})).map(({url,frontmatter:f})=>({
- title:f.title,link:url,pubDate:new Date(f.date)
- })).sort((a,b)=>b.pubDate-a.pubDate)
-})
+import { getLibraryEntries } from '../lib/library'
+
+export async function GET({ site }) {
+  const entries = await getLibraryEntries()
+  const items = entries
+    .filter(({ data }) => data.date)
+    .map(({ id, data }) => ({
+      title: data.title,
+      link: `/library/${id}/`,
+      pubDate: data.date,
+      description: data.description,
+    }))
+    .sort((a, b) => b.pubDate - a.pubDate)
+
+  return rss({
+    site,
+    title: 'Rafael Fernández Morera',
+    description: 'Notes on applied AI and engineering',
+    items,
+  })
+}

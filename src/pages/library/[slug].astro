@@ -1,0 +1,97 @@
+---
+import { render, type CollectionEntry } from 'astro:content'
+import Layout from '../../Layout.astro'
+import { categoryLabels, getLibraryEntries } from '../../lib/library'
+
+type LibraryEntry = CollectionEntry<'library'>
+type Suggestion = { title: string; href: string; category: string }
+
+interface Props {
+  entry: LibraryEntry
+  related: Suggestion[]
+  fromOtherCategories: Suggestion[]
+}
+
+export async function getStaticPaths() {
+  const entries = await getLibraryEntries()
+
+  function toSuggestion({ id, data }: LibraryEntry): Suggestion {
+    return { title: data.title, href: `/library/${id}/`, category: categoryLabels[data.category] }
+  }
+
+  return entries.map(entry => ({
+    params: { slug: entry.id },
+    props: {
+      entry,
+      related: entries
+        .filter(other => other.id !== entry.id && other.data.category === entry.data.category)
+        .slice(0, 2)
+        .map(toSuggestion),
+      fromOtherCategories: entries
+        .filter(other => other.data.category !== entry.data.category)
+        .map(toSuggestion),
+    },
+  }))
+}
+
+const { entry, related, fromOtherCategories } = Astro.props
+const { Content } = await render(entry)
+const { title, description, category, topic, date } = entry.data
+const published = date?.toISOString().slice(0, 10)
+const other = fromOtherCategories[0]
+---
+
+<Layout title={title} description={description}>
+  <article class="library-article">
+    <a class="back-link" href={`/library/?category=${category}`}>← {categoryLabels[category]}</a>
+    <h1>{title}</h1>
+    <small>{topic}{published && <> · <time datetime={published}>{published}</time></>}</small>
+    <div class="article-content">
+      <Content />
+    </div>
+
+    <section class="recommendations" aria-labelledby="continue-reading" data-pagefind-ignore>
+      <h2 id="continue-reading">Continue reading</h2>
+      <ul>
+        {related.map(item => (
+          <li><a href={item.href}>{item.title}</a><small>{item.category}</small></li>
+        ))}
+        {other && (
+          <li>
+            <a href={other.href} data-random-article>{other.title}</a>
+            <small data-random-category>{other.category}</small>
+          </li>
+        )}
+      </ul>
+    </section>
+  </article>
+
+  <script define:vars={{ fromOtherCategories }}>
+    if (fromOtherCategories.length) {
+      const suggestion = fromOtherCategories[Math.floor(Math.random() * fromOtherCategories.length)]
+      const link = document.querySelector('[data-random-article]')
+      const category = document.querySelector('[data-random-category]')
+      if (link && category) {
+        link.href = suggestion.href
+        link.textContent = suggestion.title
+        category.textContent = suggestion.category
+      }
+    }
+  </script>
+</Layout>
+
+<style>
+  .library-article h1 { font-size: clamp(2.4rem, 5.1vw, 4rem); }
+  .back-link, .recommendations a { text-decoration: underline; text-underline-offset: .2em; }
+  .article-content { margin-top: 1.5rem; }
+  .article-content :global(a) { text-decoration: underline; text-underline-offset: .2em; }
+  .recommendations { border-top: 1px solid var(--line); margin-top: 2.5rem; }
+  .recommendations li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: .15rem 1rem;
+    padding: .55rem 0;
+  }
+</style>

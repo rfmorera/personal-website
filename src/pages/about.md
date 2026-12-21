@@ -10,11 +10,11 @@ I’m Rafael, a staff software engineer and adjunct professor based in Montevide
 
 ### Canals · LLM engineering
 
-I lead work on turning email threads and attachments into purchase orders. An attachment might say twelve boxes, then the customer asks for ten in a reply. The system has to follow what changed and handle untrusted content safely. I use the orders people review and correct to see where the system gets it wrong and decide what to improve. [Read how I think about order accuracy](/writing/orders/).
+I lead work on turning email threads and attachments into purchase orders. An attachment might say twelve boxes, then the customer asks for ten in a reply. The system has to follow what changed and handle untrusted content safely. I use the orders people review and correct to see where the system gets it wrong and decide what to improve. [Read how I think about order accuracy](/library/orders/).
 
 ### Mercado Libre · SEO and NLP
 
-I worked on a search problem with a direct effect on how shoppers found the marketplace through Google. Several pages could compete for the same search intent, so I started by checking whether they surfaced the same products. That gave me a baseline for grouping queries with NLP. To measure the effect of the rollout, I compared the affected categories with categories that were left alone. [Read about the first search experiment](/writing/search/).
+I worked on a search problem with a direct effect on how shoppers found the marketplace through Google. Several pages could compete for the same search intent, so I started by checking whether they surfaced the same products. That gave me a baseline for grouping queries with NLP. To measure the effect of the rollout, I compared the affected categories with categories that were left alone. [Read about the first search experiment](/library/search/).
 
 ### Universidad ORT Uruguay · Adjunct Professor
 

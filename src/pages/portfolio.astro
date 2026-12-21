@@ -1,0 +1,21 @@
+---
+import Layout from '../Layout.astro'
+import { getLibraryEntries } from '../lib/library'
+
+const caseStudies = (await getLibraryEntries()).filter(entry => entry.data.category === 'case-studies')
+const caseIds = caseStudies.map(entry => entry.id)
+---
+
+<Layout title="Portfolio">
+  <article data-pagefind-ignore>
+    <h1>Portfolio</h1>
+    <p>The case studies are now in the <a href="/library/?category=case-studies">Library</a>.</p>
+    <ul>
+      {caseStudies.map(({ id, data }) => <li><a href={`/library/${id}/`}>{data.title}</a></li>)}
+    </ul>
+  </article>
+  <script define:vars={{ caseIds }}>
+    const id = location.hash.slice(1)
+    location.replace(caseIds.includes(id) ? `/library/${id}/` : '/library/?category=case-studies')
+  </script>
+</Layout>

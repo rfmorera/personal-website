@@ -1,8 +1,9 @@
 ---
-layout: ../../Layout.astro
 title: What counts as a correct order?
 topic: LLM engineering
 date: "2026-12-12"
+category: technical-notes
+description: "Why line accuracy and reviewer workload can tell different stories about the same extraction system."
 ---
 An order arrives by email. The attachment says 12 boxes. The last message says “make that 10.” An extractor can read every character perfectly and still ship the wrong quantity.
 
