@@ -6,6 +6,7 @@ const library = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string(),
+    tldr: z.string().trim().optional(),
     category: z.enum(['case-studies', 'technical-notes', 'reading-notes']),
     topic: z.string(),
     date: z.coerce.date().optional(),

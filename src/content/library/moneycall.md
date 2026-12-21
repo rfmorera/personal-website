@@ -4,6 +4,7 @@ category: case-studies
 topic: "Personal finance"
 description: "A view of what someone can safely spend, alongside an AI assistant that can act on their behalf."
 order: 3
+tldr: "We built Safe to Spend to account for upcoming bills and income, alongside an AI assistant that could act proactively on a user’s behalf."
 ---
 
 **Co-founder and former CTO · Safe to Spend**

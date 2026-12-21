@@ -1,6 +1,6 @@
 ---
 import Layout from '../../Layout.astro'
-import { categoryLabels, getLibraryEntries } from '../../lib/library'
+import { categoryLabels, getArticleExcerpt, getLibraryEntries } from '../../lib/library'
 
 const entries = await getLibraryEntries()
 const filters = [['all', 'All'], ...Object.entries(categoryLabels)]
@@ -27,7 +27,7 @@ const filters = [['all', 'All'], ...Object.entries(categoryLabels)]
             <div>
               <small>{categoryLabels[data.category]} · {data.topic}</small>
               <h2>{data.title}</h2>
-              <p>{data.description}</p>
+              <p>{getArticleExcerpt(data)}</p>
             </div>
             <span aria-hidden="true">→</span>
           </a>

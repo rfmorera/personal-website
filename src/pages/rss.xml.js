@@ -1,5 +1,5 @@
 import rss from '@astrojs/rss'
-import { getLibraryEntries } from '../lib/library'
+import { getArticleExcerpt, getLibraryEntries } from '../lib/library'
 
 export async function GET({ site }) {
   const entries = await getLibraryEntries()
@@ -9,7 +9,7 @@ export async function GET({ site }) {
       title: data.title,
       link: `/library/${id}/`,
       pubDate: data.date,
-      description: data.description,
+      description: getArticleExcerpt(data),
     }))
     .sort((a, b) => b.pubDate - a.pubDate)
 

@@ -4,6 +4,7 @@ category: reading-notes
 topic: "Paper"
 description: "A starting point for tracing how a Transformer processes a token."
 order: 3
+tldr: "Start with the encoder–decoder diagram, then follow a token through self-attention to see how the pieces fit together."
 ---
 
 Ashish Vaswani and coauthors

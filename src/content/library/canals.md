@@ -4,6 +4,7 @@ category: case-studies
 topic: "LLM engineering"
 description: "Reviewer feedback helped reduce line-item edits by 7% and orders requiring edits by 10%."
 order: 1
+tldr: "I used reviewer corrections to prioritize extraction errors. Line-item edits fell 7% and 10% fewer orders needed edits in the workflow we evaluated."
 ---
 
 **LLM order extraction · 10% fewer orders needed edits**

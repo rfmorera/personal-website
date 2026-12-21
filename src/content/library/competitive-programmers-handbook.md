@@ -4,6 +4,7 @@ category: reading-notes
 topic: "Book"
 description: "A reference for dynamic programming and graph algorithms."
 order: 2
+tldr: "Keep it handy as a reference for dynamic programming and graph algorithms when practicing for contests."
 ---
 
 Antti Laaksonen

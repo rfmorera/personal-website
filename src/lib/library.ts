@@ -1,4 +1,4 @@
-import { getCollection } from 'astro:content'
+import { getCollection, type CollectionEntry } from 'astro:content'
 
 export const categoryLabels = {
   'case-studies': 'Case Studies',
@@ -16,4 +16,8 @@ export async function getLibraryEntries() {
     || (b.data.date?.getTime() ?? 0) - (a.data.date?.getTime() ?? 0)
     || a.data.title.localeCompare(b.data.title)
   )
+}
+
+export function getArticleExcerpt({ tldr, description }: CollectionEntry<'library'>['data']) {
+  return tldr || description
 }

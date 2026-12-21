@@ -1,9 +1,21 @@
 ---
 import Layout from '../Layout.astro'
+import { getArticleExcerpt, getLibraryEntries } from '../lib/library'
 export function getStaticPaths(){
   return [undefined,'research','now'].map(section=>({params:{section}}))
 }
 const s=Astro.params.section
+
+const featuredWork = [
+  { id: 'canals', label: 'Canals · LLM engineering', title: '10% fewer orders needed edits', linkText: 'Read the Canals case study →' },
+  { id: 'mercado-libre', label: 'Mercado Libre · SEO and NLP', title: '2.7% measured revenue lift', linkText: 'Read the Mercado Libre case study →' },
+  { id: 'moneycall', label: 'MoneyCall · Co-founder and former CTO', title: 'Safe to Spend', linkText: 'Read the MoneyCall case study →' },
+]
+const entries = !s ? await getLibraryEntries() : []
+const featuredCards = featuredWork.flatMap(work => {
+  const entry = entries.find(entry => entry.id === work.id)
+  return entry ? [{ ...work, excerpt: getArticleExcerpt(entry.data) }] : []
+})
 const pages={
  research:[['Outliers in multi-label data','My research explored how rough set theory can help identify unusual examples when each observation has multiple labels. A rare combination can be meaningful even when each label is common.'],['Evaluating extraction','How much does a better line-level score change the workload for someone reviewing entire orders?','/library/orders/']],
  now:[['December 2026','I’m working on order extraction at Canals and exploring how an AI coach could adapt a team’s practice plan after each contest.','/about/#experience']],
@@ -30,24 +42,14 @@ const title=s && s[0].toUpperCase()+s.slice(1)
     <section aria-labelledby="selected-work">
       <h2 id="selected-work">Selected work</h2>
       <div class="grid gap-4 md:grid-cols-3">
-        <a class="project-card" href="/library/canals/">
-          <small>Canals · LLM engineering</small>
-          <h3>10% fewer orders needed edits</h3>
-          <p>Used reviewer corrections to find where extraction missed items and measure how often people had to fix the result.</p>
-          <span>Read the Canals case study →</span>
-        </a>
-        <a class="project-card" href="/library/mercado-libre/">
-          <small>Mercado Libre · SEO and NLP</small>
-          <h3>2.7% measured revenue lift</h3>
-          <p>Used search results and NLP to group pages with the same intent. The lift was measured in the evaluated scope.</p>
-          <span>Read the Mercado Libre case study →</span>
-        </a>
-        <a class="project-card" href="/library/moneycall/">
-          <small>MoneyCall · Co-founder and former CTO</small>
-          <h3>Safe to Spend</h3>
-          <p>Built a way to see how much you can spend before payday while accounting for upcoming commitments.</p>
-          <span>Read the MoneyCall case study →</span>
-        </a>
+        {featuredCards.map(({ id, label, title, excerpt, linkText }) => (
+          <a class="project-card" href={`/library/${id}/`}>
+            <small>{label}</small>
+            <h3>{title}</h3>
+            <p>{excerpt}</p>
+            <span>{linkText}</span>
+          </a>
+        ))}
       </div>
     </section>
     <section class="home-section" aria-labelledby="teaching-research">

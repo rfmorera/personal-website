@@ -4,6 +4,7 @@ topic: Search & NLP
 date: "2026-12-12"
 category: technical-notes
 description: "A product-overlap baseline for deciding when marketplace pages serve the same search intent."
+tldr: "Start by comparing the products each query returns. Before consolidating pages, check the effect on their combined traffic."
 ---
 Imagine a marketplace with two pages, one for “running shoes” and another for “shoes for running.” The titles look interchangeable. What happens if one page lists sneakers and the other lists spikes for a track?
 

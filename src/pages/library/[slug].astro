@@ -1,10 +1,10 @@
 ---
 import { render, type CollectionEntry } from 'astro:content'
 import Layout from '../../Layout.astro'
-import { categoryLabels, getLibraryEntries } from '../../lib/library'
+import { categoryLabels, getArticleExcerpt, getLibraryEntries } from '../../lib/library'
 
 type LibraryEntry = CollectionEntry<'library'>
-type Suggestion = { title: string; href: string; category: string }
+type Suggestion = { title: string; href: string; category: string; excerpt: string }
 
 interface Props {
   entry: LibraryEntry
@@ -16,7 +16,12 @@ export async function getStaticPaths() {
   const entries = await getLibraryEntries()
 
   function toSuggestion({ id, data }: LibraryEntry): Suggestion {
-    return { title: data.title, href: `/library/${id}/`, category: categoryLabels[data.category] }
+    return {
+      title: data.title,
+      href: `/library/${id}/`,
+      category: categoryLabels[data.category],
+      excerpt: getArticleExcerpt(data),
+    }
   }
 
   return entries.map(entry => ({
@@ -36,7 +41,7 @@ export async function getStaticPaths() {
 
 const { entry, related, fromOtherCategories } = Astro.props
 const { Content } = await render(entry)
-const { title, description, category, topic, date } = entry.data
+const { title, description, tldr, category, topic, date } = entry.data
 const published = date?.toISOString().slice(0, 10)
 const other = fromOtherCategories[0]
 ---
@@ -46,6 +51,12 @@ const other = fromOtherCategories[0]
     <a class="back-link" href={`/library/?category=${category}`}>← {categoryLabels[category]}</a>
     <h1>{title}</h1>
     <small>{topic}{published && <> · <time datetime={published}>{published}</time></>}</small>
+    {tldr && (
+      <section class="article-tldr" aria-labelledby="tldr">
+        <h2 id="tldr">TL;DR</h2>
+        <p>{tldr}</p>
+      </section>
+    )}
     <div class="article-content">
       <Content />
     </div>
@@ -54,12 +65,21 @@ const other = fromOtherCategories[0]
       <h2 id="continue-reading">Continue reading</h2>
       <ul>
         {related.map(item => (
-          <li><a href={item.href}>{item.title}</a><small>{item.category}</small></li>
+          <li>
+            <div class="recommendation-heading">
+              <a href={item.href}>{item.title}</a>
+              <small>{item.category}</small>
+            </div>
+            <p>{item.excerpt}</p>
+          </li>
         ))}
         {other && (
           <li>
-            <a href={other.href} data-random-article>{other.title}</a>
-            <small data-random-category>{other.category}</small>
+            <div class="recommendation-heading">
+              <a href={other.href} data-random-article>{other.title}</a>
+              <small data-random-category>{other.category}</small>
+            </div>
+            <p data-random-excerpt>{other.excerpt}</p>
           </li>
         )}
       </ul>
@@ -71,10 +91,12 @@ const other = fromOtherCategories[0]
       const suggestion = fromOtherCategories[Math.floor(Math.random() * fromOtherCategories.length)]
       const link = document.querySelector('[data-random-article]')
       const category = document.querySelector('[data-random-category]')
-      if (link && category) {
+      const excerpt = document.querySelector('[data-random-excerpt]')
+      if (link && category && excerpt) {
         link.href = suggestion.href
         link.textContent = suggestion.title
         category.textContent = suggestion.category
+        excerpt.textContent = suggestion.excerpt
       }
     }
   </script>
@@ -83,15 +105,29 @@ const other = fromOtherCategories[0]
 <style>
   .library-article h1 { font-size: clamp(2.4rem, 5.1vw, 4rem); }
   .back-link, .recommendations a { text-decoration: underline; text-underline-offset: .2em; }
+  .article-tldr {
+    margin-top: 1.4rem;
+    padding: .8rem 1rem;
+    border-inline-start: 2px solid var(--green);
+    background: #edf3ed;
+  }
+  .article-tldr h2 {
+    margin: 0 0 .3rem;
+    font: 700 .78rem/1.5 Arial, sans-serif;
+    letter-spacing: .06em;
+    color: var(--green);
+  }
+  .article-tldr p { margin: 0; font-size: 1rem; }
   .article-content { margin-top: 1.5rem; }
   .article-content :global(a) { text-decoration: underline; text-underline-offset: .2em; }
   .recommendations { border-top: 1px solid var(--line); margin-top: 2.5rem; }
-  .recommendations li {
+  .recommendations li { padding: .55rem 0; }
+  .recommendation-heading {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
     justify-content: space-between;
     gap: .15rem 1rem;
-    padding: .55rem 0;
   }
+  .recommendations p { margin: .2rem 0 0; font-size: .9rem; }
 </style>

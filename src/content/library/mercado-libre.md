@@ -4,6 +4,7 @@ category: case-studies
 topic: "SEO and NLP"
 description: "From search-result overlap to NLP clustering and a 2.7% measured revenue lift in the evaluated scope."
 order: 2
+tldr: "I used search-result overlap and NLP to group marketplace pages by intent. The evaluation measured a 2.7% revenue lift in the scope of the rollout."
 ---
 
 **SEO and NLP · 2.7% measured revenue lift in the evaluated scope**

@@ -4,6 +4,7 @@ category: case-studies
 topic: "Competitive programming"
 description: "How we used contest data to identify gaps and give teams a daily practice plan."
 order: 4
+tldr: "We used public contest data to map each team’s strengths and gaps by topic, then turned that profile into a daily practice plan."
 ---
 
 **Universidad ORT Uruguay · AI-assisted team training**
