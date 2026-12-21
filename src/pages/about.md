@@ -18,7 +18,9 @@ I worked on a search problem with a direct effect on how shoppers found the mark
 
 ### Universidad ORT Uruguay · Adjunct Professor
 
-I teach programming, competitive algorithms, and the foundations of LLMs and generative AI. I also coach ICPC teams. After a contest, I like to pick a problem the team nearly solved and work through the idea they were missing. That discussion often gives us a good starting point for the next practice. [Explore the ICPC results and course materials](/icpc/).
+I teach the foundations of large language models and generative AI at ORT. We look at how models break text into tokens, how reinforcement learning from human feedback (RLHF) shapes their behavior, and how to evaluate their outputs.
+
+I also teach programming and competitive algorithms and coach ICPC teams. After a contest, I like to pick a problem the team nearly solved and work through the idea they were missing. That discussion often gives us a good starting point for the next practice. [Explore the ICPC results and course materials](/icpc/).
 
 ### MoneyCall · Co-founder and former CTO
 
