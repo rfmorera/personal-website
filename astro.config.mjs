@@ -4,7 +4,7 @@ export default defineConfig({
   site: process.env.SITE_URL || 'https://rfmorera.com',
   redirects: {
     '/work/': '/about/#experience',
-    '/reading/': '/library/?category=reading-notes',
+    '/reading/': '/library/',
     '/writing/': '/library/?category=technical-notes',
     '/writing/orders/': '/library/orders/',
     '/writing/search/': '/library/search/',
